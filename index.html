@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSK Ultimate Website</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: #ffd700;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 20px;
+  background: #111;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: center;
+  background: #222;
+}
+
+nav a {
+  padding: 10px 20px;
+  color: yellow;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: gold;
+  color: black;
+}
+
+/* SECTIONS */
+section {
+  padding: 40px;
+  text-align: center;
+}
+
+/* PLAYER GRID */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: #222;
+  margin: 10px;
+  padding: 10px;
+  width: 150px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 120px;
+  border-radius: 10px;
+}
+
+/* SEARCH */
+.controls {
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  width: 250px;
+}
+
+/* STADIUM */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gallery img {
+  width: 250px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+/* POPUP */
+.popup {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+}
+
+.popup-content {
+  background: #111;
+  padding: 20px;
+  margin: 100px auto;
+  width: 300px;
+  border-radius: 10px;
+}
+
+/* 🔥 AI BUTTON (CSK STYLE) */
+.ai-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: gold;
+  color: black;
+  font-weight: bold;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* CHAT POPUP */
+.chat-popup {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 260px;
+  background: #111;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.chat-popup input {
+  width: 70%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>CHENNAI SUPER KINGS</h1>
+  <p>Whistle Podu 💛</p>
+</header>
+
+<nav>
+  <a href="#history">History</a>
+  <a href="#players">Players</a>
+  <a href="#stadium">Stadium</a>
+</nav>
+
+<section id="history">
+  <h2>History of CSK</h2>
+  <p>
+    🟡 History of Chennai Super Kings
+
+The Chennai Super Kings (CSK) is one of the most successful and popular teams in the Indian Premier League (IPL). The team was founded in 2008 and is based in Chennai.
+
+CSK is known for its consistency, strong team culture, and calm leadership under Mahendra Singh Dhoni, one of the greatest captains in cricket history.
+
+🏆 Achievements
+IPL Champions: 2010, 2011, 2018, 2021, 2023
+One of the teams with the most IPL titles
+Consistently reached playoffs and finals
+📈 Journey Highlights
+2008 – Reached final in the first IPL season
+2010 & 2011 – Won back-to-back titles (golden era)
+2016–2017 – Suspended from IPL
+2018 – Grand comeback and won the title
+2021 & 2023 – Continued dominance with more trophies
+🏟️ Home Ground
+
+CSK plays its home matches at
+👉 M. A. Chidambaram Stadium
+Known for its electric crowd and “Whistle Podu” atmosphere.
+
+💛 Why CSK is Special
+Strong fan base across India
+Known as “Yellow Army”
+Focus on experienced players
+Famous for finishing matches calmly
+  </p>
+</section>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search player">
+</div>
+
+<!-- PLAYERS -->
+<section id="players">
+  <h2>CSK Players</h2>
+  <div class="cards" id="playersList"></div>
+</section>
+
+<!-- STADIUM -->
+<section id="stadium">
+  <h2>Stadium & Fans</h2>
+  <div class="gallery">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0uTdv4Ir2FyUnptSJ_zBpck-H-htFjjnYxA&s">
+    <img src="https://gallery.chennaisuperkings.com/PROD/NEWS_STORY/IMAGE/NEWS_STORY_1742761016425_e4529c_1742761016425.png">
+    <img src="https://staticprintenglish.theprint.in/wp-content/uploads/2023/05/ANI-20230515035535.jpg">
+  </div>
+</section>
+
+<!-- PLAYER POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2 id="name"></h2>
+    <p id="role"></p>
+    <p id="stats"></p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<!-- 🟡 AI BUTTON -->
+<div class="ai-btn" onclick="toggleChat()">CSK</div>
+
+<!-- CHAT -->
+<div class="chat-popup" id="chatbox">
+  <div id="chatlog"></div>
+  <input id="chatInput">
+  <button onclick="chat()">Send</button>
+</div>
+
+<script>
+
+/* PLAYERS DATA */
+const players = [
+  {name:"MS Dhoni", role:"Wicketkeeper", stats:"Captain Cool", img:"https://wallpapercave.com/wp/wp14854125.webp"},
+  {name:"Suresh Raina", role:"Batsman", stats:"Mr IPL", img:"https://wallpapercave.com/wp/wp7307874.jpg"},
+  {name:"Ravindra Jadeja", role:"All-rounder", stats:"Top all-rounder", img:"https://wallpapercave.com/wp/wp10520655.jpg"},
+  {name:"Dwayne Bravo", role:"All-rounder", stats:"Wicket king", img:"https://wallpapercave.com/wp/wp2496949.jpg"},
+  {name:"Faf du Plessis", role:"Batsman", stats:"Match winner", img:"https://cf-img-a-in.tosshub.com/sites/visualstory/wp/2023/06/fafduplessiscsk234-scaled.jpg?size=*:900"},
+  {name:"Ruturaj Gaikwad", role:"Opener", stats:"Star player", img:"https://documents.iplt20.com/ipl/IPLHeadshot2026/102.png"}
+];
+
+/* LOAD PLAYERS */
+const container = document.getElementById("playersList");
+
+function loadPlayers(list){
+  container.innerHTML="";
+  list.forEach(p=>{
+    let div=document.createElement("div");
+    div.className="card";
+    div.innerHTML=`<img src="${p.img}"><p>${p.name}</p>`;
+    div.onclick=()=>showPlayer(p);
+    container.appendChild(div);
+  });
+}
+loadPlayers(players);
+
+/* SEARCH */
+document.getElementById("search").addEventListener("keyup", function(){
+  let val=this.value.toLowerCase();
+  let filtered=players.filter(p=>p.name.toLowerCase().includes(val));
+  loadPlayers(filtered);
+});
+
+/* POPUP */
+function showPlayer(p){
+  document.getElementById("name").innerText=p.name;
+  document.getElementById("role").innerText=p.role;
+  document.getElementById("stats").innerText=p.stats;
+  document.getElementById("popup").style.display="block";
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+
+/* AI CHAT */
+function toggleChat(){
+  let box=document.getElementById("chatbox");
+  box.style.display = box.style.display==="block" ? "none" : "block";
+}
+
+function chat(){
+  let input=document.getElementById("chatInput").value.toLowerCase();
+  let log=document.getElementById("chatlog");
+
+  let reply="Ask about CSK 💛";
+
+  if(input.includes("dhoni")) reply="Dhoni = CSK king 👑";
+  if(input.includes("csk")) reply="CSK = 5 time champions 🏆";
+  if(input.includes("jadeja")) reply="Sir Jadeja 🔥";
+
+  
+  log.innerHTML += `<p>You: ${input}</p>`;
+  log.innerHTML += `<p>AI: ${reply}</p>`;
+}
+
+</script>
+
+</body>
+</html>
